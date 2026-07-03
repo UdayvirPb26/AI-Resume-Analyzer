@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="page-wrapper">
+        <section class="hero">
+            <p class="eyebrow">HireSense AI</p>
+            <h1>AI Resume Analyzer</h1>
+            <p class="subtitle">
+                Analyze your resume, detect skills, check ATS readiness, compare it with a job description,
+                and get improvement suggestions instantly.
+            </p>
+        </section>
+
+        <section class="app-grid">
+            <div class="card input-card">
+                <h2>Upload or Paste Resume</h2>
+
+                <form id="analyzeForm">
+                    <label for="job_role">Target Job Role</label>
+                    <input
+                        type="text"
+                        id="job_role"
+                        name="job_role"
+                        placeholder="Example: Python Developer, AI Intern, Web Developer"
+                    >
+
+                    <label for="resume_file">Upload Resume PDF/TXT</label>
+                    <input type="file" id="resume_file" name="resume_file" accept=".pdf,.txt">
+
+                    <div class="divider"><span>or paste resume text</span></div>
+
+                    <label for="resume_text">Resume Text</label>
+                    <textarea
+                        id="resume_text"
+                        name="resume_text"
+                        placeholder="Paste your resume content here..."
+                    ></textarea>
+
+                    <label for="job_description">Job Description / Required Skills</label>
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        placeholder="Paste the job description here for keyword matching..."
+                    ></textarea>
+
+                    <button type="submit" id="analyzeBtn">
+                        Analyze Resume
+                    </button>
+                </form>
+            </div>
+
+            <div class="card result-card">
+                <div class="result-header">
+                    <div>
+                        <p class="eyebrow small">Analysis Result</p>
+                        <h2>Your Resume Report</h2>
+                    </div>
+                    <button class="secondary-btn" id="downloadBtn" disabled>Download JSON</button>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📄</div>
+                    <p>Your analysis report will appear here after you submit your resume.</p>
+                </div>
+
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing resume...</p>
+                </div>
+
+                <div id="results" class="hidden">
+                    <div class="score-box">
+                        <div class="score-circle">
+                            <span id="atsScore">0</span>
+                            <small>/100</small>
+                        </div>
+                        <div>
+                            <h3>ATS Readiness Score</h3>
+                            <p id="quickSummary"></p>
+                        </div>
+                    </div>
+
+                    <div class="metrics-row">
+                        <div class="metric">
+                            <span id="wordCount">0</span>
+                            <p>Words</p>
+                        </div>
+                        <div class="metric">
+                            <span id="jobMatch">N/A</span>
+                            <p>Job Match</p>
+                        </div>
+                        <div class="metric">
+                            <span id="missingCount">0</span>
+                            <p>Missing Sections</p>
+                        </div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3>Detected Skills</h3>
+                        <div id="skillsContainer" class="tag-container"></div>
+                    </div>
+
+                    <div class="section-block">
+                        <h3>Strengths</h3>
+                        <ul id="strengthsList"></ul>
+                    </div>
+
+                    <div class="section-block">
+                        <h3>Improvement Suggestions</h3>
+                        <ul id="suggestionsList"></ul>
+                    </div>
+
+                    <div class="section-block">
+                        <h3>Missing Job Keywords</h3>
+                        <div id="missingKeywords" class="tag-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

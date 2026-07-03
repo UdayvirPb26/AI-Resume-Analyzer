@@ -1,0 +1,5 @@
+# Optional only.
+# Install these only if you want to experiment with Hugging Face/PyTorch models locally.
+# The current project runs without these heavy libraries.
+torch
+transformers
