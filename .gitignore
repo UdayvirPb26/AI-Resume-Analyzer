@@ -1,7 +1,6 @@
 .venv/
 __pycache__/
-*.pyc
 uploads/*
-!.gitkeep
-.DS_Store
+!uploads/.gitkeep
 .env
+.DS_Store
